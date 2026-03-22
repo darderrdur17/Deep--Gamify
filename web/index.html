@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<!-- Static site: deploy on Vercel with Project root / Root Directory set to the folder containing this file ("web"). -->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>DEEP+ Rituals — Loyalty Journey (Prototype)</title>
+    <meta
+      name="description"
+      content="Interactive prototype of the Deep+ Spa gamified loyalty experience — points, tiers, missions, and redemptions."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <!-- Lexend matches deepplusspa.sg (Elementor global kit) -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="wrap">
+      <header class="site-header site-header--bar">
+        <div class="brand">
+          <span class="brand-mark">DEEP+</span>
+          <span class="brand-sub">Rituals · Loyalty Journey</span>
+          <span class="brand-ko" lang="ko">당신의 웰니스 여정</span>
+        </div>
+        <nav class="nav" aria-label="Page">
+          <a href="#dashboard">Journey</a>
+          <a href="#missions">Missions</a>
+          <a href="#redeem">Redeem</a>
+          <a href="#refer">Refer</a>
+          <a href="#ledger">Activity</a>
+        </nav>
+      </header>
+
+      <section class="hero hero--deep" aria-labelledby="hero-title">
+        <p class="hero-overline">Welcome · Personalised wellness</p>
+        <h1 id="hero-title">Fill every visit with grace.</h1>
+        <p class="hero-lead">
+          Earn points on every qualifying treatment, climb Pearl → Diamond, complete
+          rituals, and redeem rewards — aligned with the calm journey on
+          <a href="https://deepplusspa.sg" target="_blank" rel="noopener">deepplusspa.sg</a>.
+        </p>
+        <div class="hero-cta">
+          <button type="button" class="btn btn-primary" id="btn-book">Explore your journey</button>
+          <a class="btn btn-secondary" href="https://deepplusspa.sg/contact-us/" target="_blank" rel="noopener"
+            >Book at Deep+</a
+          >
+        </div>
+      </section>
+
+      <div class="campaign" role="status">
+        <span class="campaign-icon" aria-hidden="true">🌸</span>
+        <div class="campaign-body">
+          <strong>Seasonal: Detox Calm</strong>
+          <span>Double points on <strong>Jin</strong> facials this month (demo toggle below).</span>
+        </div>
+        <span class="tag">Campaign P-06</span>
+      </div>
+
+      <section id="dashboard" class="panel">
+        <div class="panel-head">
+          <div>
+            <p class="section-label">Your balance</p>
+            <h2 class="panel-title">Journey dashboard</h2>
+            <p class="panel-note">Prototype only — numbers are simulated in your browser (localStorage).</p>
+          </div>
+          <span class="tag" id="stat-tier-wrap">Tier · <span id="stat-tier">Jade</span></span>
+        </div>
+
+        <div class="stats-row">
+          <div class="stat">
+            <div class="stat-label">Points balance</div>
+            <div class="stat-value"><span id="stat-balance">3,200</span> <span class="stat-unit">pts</span></div>
+          </div>
+          <div class="stat">
+            <div class="stat-label">Rolling 12 mo (tier)</div>
+            <div class="stat-value"><span id="stat-rolling">3,200</span> <span class="stat-unit">pts</span></div>
+          </div>
+        </div>
+
+        <p class="section-label" style="margin-top: 8px">Membership tiers</p>
+        <div class="tier-track">
+          <div class="tier-steps" aria-hidden="true">
+            <div class="tier-step" data-tier="pearl">
+              <div class="tier-dot">P</div>
+              <div class="tier-name">Pearl</div>
+              <div class="tier-pts">0+</div>
+            </div>
+            <div class="tier-step" data-tier="jade">
+              <div class="tier-dot">J</div>
+              <div class="tier-name">Jade</div>
+              <div class="tier-pts">1k</div>
+            </div>
+            <div class="tier-step" data-tier="ruby">
+              <div class="tier-dot">R</div>
+              <div class="tier-name">Ruby</div>
+              <div class="tier-pts">5k</div>
+            </div>
+            <div class="tier-step" data-tier="diamond">
+              <div class="tier-dot">D</div>
+              <div class="tier-name">Diamond</div>
+              <div class="tier-pts">10k</div>
+            </div>
+          </div>
+          <div class="tier-progress-wrap">
+            <div class="tier-progress-label">
+              <span>Progress</span>
+              <span id="tier-next-label">3,200 / 5,000 pts toward Ruby</span>
+            </div>
+            <div class="tier-progress-bar"><div class="tier-progress-fill" id="tier-progress-fill"></div></div>
+          </div>
+        </div>
+
+        <div class="simulator">
+          <span class="simulator-label">Demo toggles (scoring rules P-03 · P-06)</span>
+          <label style="display: flex; align-items: center; gap: 8px; font-size: 0.88rem; color: var(--ink-muted)">
+            <input type="checkbox" id="toggle-birthday" />
+            Birthday month (2× points on spend)
+          </label>
+          <label style="display: flex; align-items: center; gap: 8px; font-size: 0.88rem; color: var(--ink-muted)">
+            <input type="checkbox" id="toggle-campaign" checked />
+            Campaign: 2× on Jin
+          </label>
+        </div>
+
+        <div class="simulator">
+          <span class="simulator-label">Simulate a paid visit (earn · min S$20 · P-01 / P-04)</span>
+          <button type="button" class="btn btn-secondary btn-small" data-simulate="su" data-sgd="168">Su facial · S$168</button>
+          <button type="button" class="btn btn-secondary btn-small" data-simulate="jin" data-sgd="168">Jin facial · S$168</button>
+          <button type="button" class="btn btn-secondary btn-small" data-simulate="bit" data-sgd="188">Bit facial · S$188</button>
+          <button type="button" class="btn btn-secondary btn-small" data-simulate="chung" data-sgd="178">Chung facial · S$178</button>
+          <button type="button" class="btn btn-secondary btn-small" data-simulate="yun" data-sgd="198">Yun facial · S$198</button>
+          <button type="button" class="btn btn-secondary btn-small" data-simulate="on" data-sgd="120">Body On · S$120</button>
+          <button type="button" class="btn btn-secondary btn-small" data-simulate="seon" data-sgd="150">Body Seon · S$150</button>
+          <button type="button" class="btn btn-secondary btn-small" data-simulate="retail" data-sgd="86">Retail · S$86 (2×)</button>
+          <button type="button" class="btn btn-ghost btn-small" id="btn-streak-demo">+1 ritual month (streak demo)</button>
+        </div>
+      </section>
+
+      <div class="grid-2">
+        <section id="missions" class="panel">
+          <div class="panel-head">
+            <div>
+              <p class="section-label">Game layer</p>
+              <h2 class="panel-title">Missions &amp; badges</h2>
+              <p class="panel-note">Complete goals to earn bonus points (P-17) and collect badges.</p>
+            </div>
+          </div>
+          <div class="mission-list" id="mission-list"></div>
+        </section>
+
+        <section id="redeem" class="panel">
+          <div class="panel-head">
+            <div>
+              <p class="section-label">Catalogue</p>
+              <h2 class="panel-title">Redeem</h2>
+              <p class="panel-note">Redemption deducts points (D-01). Voucher codes are simulated.</p>
+            </div>
+          </div>
+          <div class="redeem-grid">
+            <div class="redeem-card">
+              <h3>S$50 off service</h3>
+              <div class="redeem-cost">500 pts · R-01</div>
+              <p>Applies to your next eligible treatment booking.</p>
+              <button type="button" class="btn btn-primary btn-small" data-redeem="500" data-label="S$50 off voucher">
+                Redeem
+              </button>
+            </div>
+            <div class="redeem-card">
+              <h3>Complimentary add-on</h3>
+              <div class="redeem-cost">1,000 pts · R-02</div>
+              <p>Eye, neck, or mask add-on subject to availability.</p>
+              <button type="button" class="btn btn-primary btn-small" data-redeem="1000" data-label="Add-on voucher">
+                Redeem
+              </button>
+            </div>
+            <div class="redeem-card">
+              <h3>Complimentary facial</h3>
+              <div class="redeem-cost">5,000 pts · R-03</div>
+              <p>Selected facial tier — see terms at spa.</p>
+              <button type="button" class="btn btn-primary btn-small" data-redeem="5000" data-label="Facial voucher">
+                Redeem
+              </button>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <section id="refer" class="panel">
+        <div class="panel-head">
+          <div>
+            <p class="section-label">Community</p>
+            <h2 class="panel-title">Refer a friend</h2>
+            <p class="panel-note">Share your code. Referrer +500 pts · Friend +200 pts after first qualifying booking (P-08 · P-09).</p>
+          </div>
+        </div>
+        <div class="refer-box">
+          <span class="refer-code" id="refer-code-display">DEEP-KAYA</span>
+          <button type="button" class="btn btn-secondary btn-small" id="copy-refer">Copy code</button>
+          <span class="refer-stats">Successful referrals (demo): <strong id="refer-count">2</strong></span>
+        </div>
+      </section>
+
+      <section id="ledger" class="panel">
+        <div class="panel-head">
+          <div>
+            <p class="section-label">Ledger</p>
+            <h2 class="panel-title">Recent activity</h2>
+            <p class="panel-note">Mirrors a points transaction log (audit trail in production).</p>
+          </div>
+          <button type="button" class="btn btn-ghost btn-small" id="btn-reset-demo">Reset demo</button>
+        </div>
+        <div class="ledger" id="ledger" aria-live="polite"></div>
+      </section>
+
+      <footer class="site-footer">
+        <p>
+          Prototype for visualisation · Not affiliated with production systems.<br />
+          Brand reference:
+          <a href="https://deepplusspa.sg" target="_blank" rel="noopener">deepplusspa.sg</a>
+          · GDD: <code>DeepPlus-OnePage-GDD.md</code>
+        </p>
+      </footer>
+    </div>
+
+    <div class="toast-wrap" id="toast-wrap" aria-live="polite"></div>
+    <script src="app.js"></script>
+  </body>
+</html>
